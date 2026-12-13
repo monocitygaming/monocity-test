@@ -2070,7 +2070,7 @@ body.v24KeyboardOpen{overflow:hidden!important}
 </style>
 
 <script id="mc-pwa">
-window.MONOCITY_VER = '20261214-0100';
+window.MONOCITY_VER = '20261214-0140';
 window.mcEgCup = function(game, win){ try{ if(window.__EG && __EG.cupAdd) return __EG.cupAdd(game, !!win, false); var u = (window.MONOCITY_AUTH && MONOCITY_AUTH.uid) || 'guest', k = 'mc_egcup_v1_' + u, d = null; try{ d = JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){} if(!d || typeof d !== 'object') d = {t:0, g:{}}; if(!d.g) d.g = {}; var s = d.g[game] || (d.g[game] = {p:0, w:0, d:0}); s.p++; if(win){ s.w++; d.t = (d.t || 0) + 1; } localStorage.setItem(k, JSON.stringify(d)); return d.t; }catch(e){ return 0; } };
 
 (function(){
@@ -2534,7 +2534,7 @@ function showChanceResult(p,card,extra,continueFn){
      renderBoard();
      if(typeof botFn==='function')return botFn();
      setTimeout(nextTurn,DELAY);
-   },5200);
+   },3600);
    return;
  }
  var html='<div style="font-size:22px;font-weight:1000;color:#ffd54f">'+card.title+'</div><br><div>'+card.desc+'</div>'+(extra?'<br>'+extra:'');
@@ -4356,7 +4356,7 @@ function showOpenModal(){
 
 function getPawnColor(p){
  var c=(p&&p.cos&&p.cos.pawn)?p.cos.pawn:((p&&p.human)?(localStorage.getItem("mc_equipped_pawn")||(p&&p.pawnColor)||"white"):((p&&p.pawnColor)||"white"));
- return /^#[0-9a-f]{3,8}$/i.test(c)||/^(white|black|red|blue|green|yellow|purple|orange|pink|cyan|brown|gray|hw_kabak|hw_hayalet|hw_iskelet|hw_kedi|at_kral|at_ejder|at_peri|at_golge|vip|zd_terazi|zd_akrep|zd_yay|zd_oglak|lg_fire|lg_ice|mis_kelebek|mis_gunes|mis_ay|rb_kup|ep_kurt|sp_melek|vk_kupa|vk_maca|vk_karo|vk_sinek|gl_kirmizi|gl_sari|gl_yesil|gl_mor|gl_mavi|gl_turuncu|xm_agac|xm_noel|xm_kardan|xm_geyik|sp_astro|ms_anubis|ms_mumya|ms_kleo|ms_firavun|lv_gelin|lv_damat|lv_kupid|lv_peri|elm_piyon)$/i.test(c)||/^(c-)?(white|black|red|blue|green|yellow|purple|orange|pink|brown)(\+(white|black|red|blue|green|yellow|purple|orange|pink|brown)){0,2}$/.test(c)?c:"white";
+ return /^#[0-9a-f]{3,8}$/i.test(c)||/^(white|black|red|blue|green|yellow|purple|orange|pink|cyan|brown|gray|hw_kabak|hw_hayalet|hw_iskelet|hw_kedi|at_kral|at_ejder|at_peri|at_golge|vip|zd_(?:koc|boga|ikizler|yengec|aslan|basak|terazi|akrep|yay|oglak|kova|balik)(?:_e)?|lg_fire|lg_ice|mis_kelebek|mis_gunes|mis_ay|rb_kup|ep_kurt|sp_melek|vk_kupa|vk_maca|vk_karo|vk_sinek|gl_kirmizi|gl_sari|gl_yesil|gl_mor|gl_mavi|gl_turuncu|xm_agac|xm_noel|xm_kardan|xm_geyik|sp_astro|ms_anubis|ms_mumya|ms_kleo|ms_firavun|lv_gelin|lv_damat|lv_kupid|lv_peri|elm_piyon)$/i.test(c)||/^(c-)?(white|black|red|blue|green|yellow|purple|orange|pink|brown)(\+(white|black|red|blue|green|yellow|purple|orange|pink|brown)){0,2}$/.test(c)?c:"white";
 }
 function pawnColorPair(id){
  try{return (typeof DICE_SKIN_COLORS!=="undefined"&&DICE_SKIN_COLORS[id])?DICE_SKIN_COLORS[id]:null;}catch(e){return null;}
@@ -12368,7 +12368,7 @@ html body.f23 #mcLobbyUI#mcLobbyUI .mclChat .mclChatList .mcCmB{padding:0!import
   }, true);
   function lbTray(k){
     var el = document.getElementById('mcLobby2'); if(!el) return; var x = LSL.filter(function(y){ return y[0] === k; })[0]; if(!x) return;
-    var L = lbItems(x[1]).filter(function(i){ return i.own; }), cur = LB.pick[k];
+    var L = lbItems(x[1]).filter(function(i){ return i.own; }), cur = LB.pick[k]; if(window.monocityPtsSort) L = monocityPtsSort(x[1], L);
     var t = el.querySelector('#mkLbT'); if(!t){ t = document.createElement('div'); t.id = 'mkLbT'; el.appendChild(t); }
     t.innerHTML = '<div class="bx"><h5><span>'+({dc:'🎲 ZAR SEÇ', pw:'♟️ PİYON SEÇ', bd:'🗺️ TAHTA SEÇ', wk:'👣 YÜRÜME EFEKTİ SEÇ', df:'💥 ZAR EFEKTİ SEÇ', nf:'🔔 BİLDİRİM RENGİ SEÇ', tp:'📜 TAPU SİMGESİ SEÇ'})[k]+'</span>'+(cur ? '<button type="button" data-lt="clr">Boşalt</button>' : '')+'<button type="button" data-lt="x">✕</button></h5><div class="it">' +
       L.map(function(i){ return '<div data-id="'+esc(i.id)+'" class="'+(cur === i.id ? 'on' : '')+'">'+lbArt(x[1], i.id)+lbTag(x[1], i.id)+'<span>'+esc(i.n)+'</span></div>'; }).join('')+'</div></div>';
@@ -12378,7 +12378,7 @@ html body.f23 #mcLobbyUI#mcLobbyUI .mclChat .mclChatList .mcCmB{padding:0!import
     var sl = t.closest('#mcLobby2 .lbSeat[data-me="1"] .mkEq .sl[data-k]');
     if(sl){ e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation(); lbTray(sl.getAttribute('data-k')); return; }
     if(t.closest('#mcLobby2 .lbSeat:not([data-me="1"]) .mkEq')){ return; }
-    var tr = t.closest('#mkLbT'); if(!tr) return; e.preventDefault(); e.stopPropagation();
+    var tr = t.closest('#mkLbT'); if(!tr) return; if(t.closest('.mcPkF')) return; e.preventDefault(); e.stopPropagation();
     var b = t.closest('[data-lt]'), it = t.closest('.it>div[data-id]');
     if(b && b.getAttribute('data-lt') === 'clr'){ delete LB.pick[tr.__k]; lbPush(); tr.classList.remove('on'); lbDeco(); return; }
     if((b && b.getAttribute('data-lt') === 'x') || t === tr){ tr.classList.remove('on'); return; }
@@ -19173,7 +19173,7 @@ html body #mcLobby2#mcLobby2 #lbSeats .lbSeat.mkBn>.f9Pl.p-def{height:auto!impor
   window.MONOCITY_FRAME_NAME = window.MONOCITY_FRAME_NAME || {}; setTimeout(function(){ if(window.MONOCITY_FRAME_NAME) MONOCITY_FRAME_NAME.nofr = 'ÇERÇEVESİZ'; }, 3000);
 
   /* ================= mağazadaki tahta görselleri (yeni ince kenar) ================= */
-  var BNAME = {'FIRE PHOENIX TAHTASI':'lg_fire', 'ICE PHOENIX TAHTASI':'lg_ice', 'YILBAŞI TAHTASI':'xm', 'UZAY İSTASYONU TAHTASI':'sp_uzay', 'AKREP TAHTASI':'zd_akrep', 'TERAZİ TAHTASI':'zd_terazi', 'OĞLAK TAHTASI':'zd_oglak', 'YAY TAHTASI':'zd_yay', 'FİRAVUNUN HAZİNESİ TAHTASI':'ms', 'KELEBEK VADİSİ TAHTASI':'mis_kelebek', 'GÜNEŞ SARAYI TAHTASI':'mis_gunes', 'AY KALESİ TAHTASI':'mis_ay', 'ÇİÇEK BAHÇESİ TAHTASI':'ep_bahce', 'PEMBE RÜYA TAHTASI':'lv_e', 'GÜL BAHÇESİ TAHTASI':'lv', 'AŞK ÇEŞMESİ TAHTASI':'lv_f'};
+  var BNAME = {'FIRE PHOENIX TAHTASI':'lg_fire', 'ICE PHOENIX TAHTASI':'lg_ice', 'YILBAŞI TAHTASI':'xm', 'UZAY İSTASYONU TAHTASI':'sp_uzay', 'FİRAVUNUN HAZİNESİ TAHTASI':'ms', 'KELEBEK VADİSİ TAHTASI':'mis_kelebek', 'GÜNEŞ SARAYI TAHTASI':'mis_gunes', 'AY KALESİ TAHTASI':'mis_ay', 'ÇİÇEK BAHÇESİ TAHTASI':'ep_bahce', 'PEMBE RÜYA TAHTASI':'lv_e', 'GÜL BAHÇESİ TAHTASI':'lv', 'AŞK ÇEŞMESİ TAHTASI':'lv_f'};
   setInterval(function(){ var g = document.querySelectorAll('#shopGrid .shopItem, #f7Set .gl > *, .t52Card, .t74Card'); if(!g.length) return;
     g.forEach(function(c){ var n = ((c.querySelector('.shopItemName, b') || {}).textContent || '').trim(), id = BNAME[n]; if(!id) return; var v = IM('bt_'+id); if(!v) return;
       var im = c.querySelector('.shopItemVisual img:not([class*="Tag"]):not([class*="Tg"]):not([class*="tag"]), .v img:not([class*="Tag"]):not([class*="Tg"]), img.bd'); if(im && im.getAttribute('src') !== v) im.setAttribute('src', v);
@@ -20376,7 +20376,7 @@ window.MONOCITY_LM_FIX["Ordu"]={u:window.__I[5071],r:0.6114,m:106,w:96};
 
   /* ===== 29: T96 — üst 7 kademedeki zarlar Terazi kalitesinde (yuvarlak köşe, cilalı, iç ışıltı) ===== */
   (function(){
-    var TOP = /^(lg_fire|lg_ice|at_ates|at_kristal|at_lava|at_kul|hw|hw_bk|hw_cadi|xm|xm_kdz|xm_kirmizi|ms_zar|ms_wzar|lv_zb|lv_zp|mis_kelebek|mis_gunes|mis_ay|rb_kup|zd_terazi|zd_akrep|zd_yay|zd_oglak|vip|vk_kupa|vk_maca|vk_karo|vk_sinek|sp_zar)$/;
+    var TOP = /^(lg_fire|lg_ice|at_ates|at_kristal|at_lava|at_kul|hw|hw_bk|hw_cadi|xm|xm_kdz|xm_kirmizi|ms_zar|ms_wzar|lv_zb|lv_zp|mis_kelebek|mis_gunes|mis_ay|rb_kup|zd_(?:koc|boga|ikizler|yengec|aslan|basak|terazi|akrep|yay|oglak|kova|balik)(?:_e)?|vip|vk_kupa|vk_maca|vk_karo|vk_sinek|sp_zar)$/;
     var GEO = null;
     function roundGeo(size){
       if(GEO && GEO.__s === size) return GEO;
@@ -35226,6 +35226,12 @@ html body #infoModal #infoText .mcP2Pk + .mcP2D{font-weight:800;margin:0 0 6px}
   window.monocitySndBind = function(box){ var w = box.querySelector('.sndS'); if(!w || w.__b) return; w.__b = true;
     w.addEventListener('click', function(e){ var b = e.target.closest('.tg'); if(!b) return; e.preventDefault(); e.stopPropagation(); var k = b.getAttribute('data-k'); S.on[k] = S.on[k] ? 0 : 1;
       b.classList.toggle('on', !!S.on[k]); b.closest('.sr').classList.toggle('off', !S.on[k]); save(); if(S.on[k]) preview(k); });
+    /* kaydırırken ses değişmesin: sadece yatay sürüklemede değişir */
+    var TG = {el:null, x:0, y:0, v:null, lk:0};
+    w.addEventListener('touchstart', function(e){ var i = e.target.closest && e.target.closest('input[type=range]'); if(!i){ TG.el = null; return; } var t = e.touches[0]; TG = {el:i, x:t.clientX, y:t.clientY, v:i.value, lk:0}; }, {capture:true, passive:true});
+    w.addEventListener('touchmove', function(e){ if(!TG.el || TG.lk) return; var t = e.touches[0], dx = Math.abs(t.clientX - TG.x), dy = Math.abs(t.clientY - TG.y); if(dx > 10 || dy > 10) TG.lk = dx > dy*1.3 ? 1 : 2; }, {capture:true, passive:true});
+    w.addEventListener('touchend', function(){ setTimeout(function(){ TG.el = null; }, 50); }, {capture:true, passive:true});
+    w.addEventListener('input', function(e){ var i = e.target; if(i.matches && i.matches('input[type=range]') && TG.el === i && TG.lk !== 1){ i.value = TG.v; e.stopImmediatePropagation(); } }, true);
     w.addEventListener('input', function(e){ var i = e.target; if(!i.matches('input[type=range]')) return; var k = i.getAttribute('data-k'); S.v[k] = +i.value; i.style.setProperty('--p', i.value+'%'); i.parentNode.querySelector('.pc').textContent = '%'+i.value; save(); });
     w.addEventListener('change', function(e){ var i = e.target; if(i.matches('input[type=range]')) preview(i.getAttribute('data-k')); });
     ['pointerdown','click','touchstart'].forEach(function(ev){ w.addEventListener(ev, function(e){ if(e.target.closest('.sr')) e.stopPropagation(); }); });
@@ -43886,8 +43892,8 @@ body.f8AucTh #secretModal .box::before,body.f8AucTh #openModal .box::before{cont
     ['img','ar','tl','tr','tt','tb','tc'].forEach(function(k){ el.style.setProperty('--'+k, k === 'img' ? 'url('+T.img+')' : String(T[k])); });
     el.style.setProperty('--cx', Math.round(bx.cx)+'px'); el.style.setProperty('--cy', Math.round(bx.cy)+'px'); el.style.setProperty('--cw', Math.round(bx.w)+'px');
     var who = o.k === 'pick' ? '🧭 '+esc(o.name || '')+' kare seçiyor…' : '👀 '+esc(o.name || '')+' şans kartı çekti';
-    el.querySelector('.tx').innerHTML = (o.html || '') + '<div class="who">'+who+'</div>';
-    VW.on = true; clearTimeout(VW.hideT); VW.hideT = setTimeout(vwHide, o.k === 'bot' ? 5600 : 40000);
+    el.querySelector('.tx').innerHTML = (o.html || '') + '<div class="who">'+who+'</div>' + (o.k === 'bot' ? '<div class="f8Bar"><i></i></div>' : '');
+    VW.on = true; clearTimeout(VW.hideT); VW.hideT = setTimeout(vwHide, o.k === 'bot' ? 3800 : 40000);
   }
   function vwHide(){ VW.on = false; clearTimeout(VW.hideT); if(VW.el) VW.el.className = ''; }
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -43938,7 +43944,7 @@ body.f8AucTh #secretModal .box::before,body.f8AucTh #openModal .box::before{cont
       var r = o.apply(this, arguments);
       try{ if(bot && card && !isGuest()){
         var o2 = {seat:realSeat(p.id), name:p.name, html:cleanHtml('<b class="t">'+card.title+'</b><small>'+(card.desc || '')+'</small>'+(extra ? '<div class="ex">'+extra+'</div>' : '')), k:'bot', lg:!!(window.__t94Long && __t94Long(card, extra))};
-        vwPublish(o2); vwShow(o2); setTimeout(function(){ if(VW.seq && VW.cp === window.currentPlayer) vwClear(); }, 5400);
+        vwPublish(o2); vwShow(o2); setTimeout(function(){ if(VW.seq && VW.cp === window.currentPlayer) vwClear(); }, 3800);
       } }catch(e){}
       return r;
     };
@@ -47490,7 +47496,7 @@ html body #mcProfileScreen.f18P .f18Col .cs{grid-template-columns:repeat(2,1fr)!
       h = '<div class="bgc"></div><div class="hdr">'+hd+'</div>'+(pick ? '' : '<div class="ltags">'+tagsHtml(S.c)+'<div class="gpr"><i></i></div></div>')+'<div class="teams">'+body+'</div>';
       if(S.st === 'pick'){
         if(S.slot && !S.my.ok){
-          var cat = CATN[S.slot], L = items(cat).filter(function(x){ return x.own; });
+          var cat = CATN[S.slot], L = items(cat).filter(function(x){ return x.own; }); if(window.monocityPtsSort) L = monocityPtsSort(cat, L);
           h += '<div class="tray on"><h5><span>'+({bd:'🗺️ TAHTA SEÇ', pw:'♟️ PİYON SEÇ', dc:'🎲 ZAR SEÇ', wk:'👣 YÜRÜME EFEKTİ SEÇ', df:'💥 ZAR EFEKTİ SEÇ', nf:'🔔 BİLDİRİM RENGİ SEÇ', tp:'📜 TAPU SİMGESİ SEÇ'})[S.slot]+'</span><button type="button">✕</button></h5><div class="it">'+
             L.map(function(x){ var v = art(cat, x.id); return '<div data-id="'+esc(x.id)+'" class="'+(S.my[S.slot] === x.id ? 'on' : '')+'">'+v+tagImg(cat, x.id)+'<span>'+esc(x.n)+'</span></div>'; }).join('')+'</div></div>';
         } else h += S.my.ok ? '<button type="button" class="rdy done">✓ HAZIRSIN · diğerleri bekleniyor</button>' : '<button type="button" class="rdy">✓ HAZIR</button>';
@@ -50420,10 +50426,11 @@ html body .f25Tk .tq>img.tg{position:absolute!important;top:6px!important;right:
 
   /* ================= ZODYAK (yeni sistem · 12 burç · jeton · kristal · takas · tedarik) ================= */
   var BURC = ZDK, ZSEL = null;
+  function zGM(){ return window.MC_SRV === 'test' && isGM(); }   /* Zodyak GM araçları sadece TEST sunucusunda */
   function burcByK(k){ for(var i=0;i<BURC.length;i++) if(BURC[i].k === k) return BURC[i]; return null; }
   function inB(b, m, dd){ return (m === b.s[0] && dd >= b.s[1]) || (m === b.e[0] && dd <= b.e[1]); }
   function burcDate(t){ var d = new Date((t || Date.now()) + TRH), m = d.getUTCMonth() + 1, dd = d.getUTCDate(); for(var i=0;i<BURC.length;i++) if(inB(BURC[i], m, dd)) return BURC[i]; return null; }
-  function burcNow(){ if(isGM()){ var g = ZSEL && burcByK(ZSEL); if(g) return g; } return burcDate(); }
+  function burcNow(){ if(zGM()){ var g = ZSEL && burcByK(ZSEL); if(g) return g; } return burcDate(); }
   function zdStatus(k){ var c = burcDate(); return c && c.k === k ? 'on' : 'soon'; }
   /* o burcun bu dönemki başlangıcı / bitişi (Oğlak yıl atlar) */
   function burcStart(b){ var y = new Date(Date.now() + TRH).getUTCFullYear(), t = Date.UTC(y, b.s[0]-1, b.s[1]) - TRH; if(t > Date.now()) t = Date.UTC(y-1, b.s[0]-1, b.s[1]) - TRH; return t; }
@@ -50461,7 +50468,7 @@ html body .f25Tk .tq>img.tg{position:absolute!important;top:6px!important;right:
 
   /* ---------- tedarik (burç başladığı günden itibaren 1 hafta · toplam 20 jeton) ---------- */
   function tdPer(){ var b = burcNow(); return b ? b.k+':'+burcStart(b) : ''; }
-  function tdLive(){ var b = burcNow(); if(!b) return false; var s = burcStart(b); return Date.now() >= s && Date.now() < s + 7*DAY || (isGM() && ZSEL === b.k); }
+  function tdLive(){ var b = burcNow(); if(!b) return false; var s = burcStart(b); return Date.now() >= s && Date.now() < s + 7*DAY || (zGM() && ZSEL === b.k); }
   function tdLeft(){ var b = burcNow(); return b ? Math.max(0, burcStart(b) + 7*DAY - Date.now()) : 0; }
   function tdRoll(){ if(!ZS) return; var p = tdPer(); if(ZS.td.p !== p){ ZS.td = {p:p, up:0, sp:0, up1:0, m:0, cl:{}}; } }
   function tdProg(t){ var s = ZS.td; if(t.of === 'in') return 1; return Math.min(t.need, s[t.of] || 0); }
@@ -50515,7 +50522,7 @@ html body .f25Tk .tq>img.tg{position:absolute!important;top:6px!important;right:
   var I7 = window.__I || [];
   var ZMS = [ {k:'card', n:'ZODYAK ŞANS KARTI', need:6, of:'board', u:'tahta', img:function(){ return I7[331]; }},
               {k:'fx',   n:'ZODYAK YÜRÜME İZİ', need:12, of:'pawn', u:'piyon', img:function(){ return I.z12_kfx_pv; }},
-              {k:'dfx',  n:'ZODYAK ZAR EFEKTİ', need:6, of:'dice', u:'zar', img:function(){ return I.z12_t_koc; }},
+              {k:'dfx',  n:'ZODYAK ZAR EFEKTİ', need:6, of:'dice', u:'zar', img:function(){ return ((window.__KFX_IMG || {}).c || {}).zd_whl || I.z12_t_koc; }},
               {k:'fr',   n:'ZODYAK ÇERÇEVE', need:24, of:'all', u:'ürün', img:function(){ return I7[329]; }},
               {k:'rz',   n:'ZODYAK ROZETİ', need:36, of:'all', u:'ürün', img:function(){ return I.z12_rz4; }, ach:1},
               {k:'ban',  n:'ZODYAK AFİŞİ', need:48, of:'all', u:'ürün', img:function(){ return window.MONOCITY_BAN ? MONOCITY_BAN.img('zd') : ''; }} ];
@@ -50567,7 +50574,7 @@ html body .f25Tk .tq>img.tg{position:absolute!important;top:6px!important;right:
     el.querySelector('#zdTt').textContent = ZW.tab === 'shop' ? 'TAKAS MAĞAZASI' : 'ZODYAK'; el.classList.toggle('shopT', ZW.tab === 'shop');
     el.querySelector('#zdTm').textContent = b ? 'Bitime '+leftTxt(burcEnd(b) - Date.now()) : '';
     el.querySelector('#zdJ').innerHTML = jtI(b)+fmt(jet(b)); el.querySelector('#zdK').innerHTML = krI()+fmt(ZS.kr); el.querySelector('#zdD').innerHTML = ci('diamond')+' '+fmt(bal('diamonds'));
-    el.querySelector('.gm').style.display = isGM() ? '' : 'none'; }
+    el.querySelector('.gm').style.display = zGM() ? '' : 'none'; }
   function zPaint(){ if(!ZW.el) return; zHdr(); if(ZW.tab === 'shop') zPaintShop(); else zPaintMain(); zStrip(); }
   function zLbl(b, k){ return {pawn:'KADIN PİYON', pawne:'ERKEK PİYON', board:zNm(b).toLocaleUpperCase('tr-TR')+' TAHTASI', dice:zNm(b).toLocaleUpperCase('tr-TR')+' ZARI'}[k]; }
   function zVit(b, k){ var it = ZSETS[b.k][k], own = zOwnIt(it);
@@ -50642,7 +50649,7 @@ html body .f25Tk .tq>img.tg{position:absolute!important;top:6px!important;right:
       zRes('<div class="pop cf"><h3>💠 TAKAS ONAYI</h3><div class="c"><b>'+esc(it.n)+'</b> için <b>'+ZPR[k]+' Zodyak Kristali</b> harcanacak.<br>Kalan: '+fmt(ZS.kr)+' → '+fmt(ZS.kr - ZPR[k])+'</div><div class="gg2"><button type="button" data-a="rok">VAZGEÇ</button><button type="button" class="ok" data-a="buy2" data-k="'+k+'">EVET, AL</button></div></div>'); }
     else if(a === 'buy2'){ if(zBuy(t.getAttribute('data-k'))){ zResClose(); zPaint(); } }
     else if(a === 'gm') zRes(gmHtml());
-    else if(/^g_/.test(a)){ if(!isGM()) return; zLoad(); var bb = burcNow();
+    else if(/^g_/.test(a)){ if(!zGM()) return; zLoad(); var bb = burcNow();
       if(a === 'g_dia') addCur('diamonds', 5000); else if(a === 'g_jt' && bb) ZS.jt[bb.k] = (ZS.jt[bb.k] || 0) + 10; else if(a === 'g_kr') ZS.kr += 500; else if(a === 'g_ad') ZS.ad = -1;
       else if(a === 'g_td'){ ZS.td.up += 1000; ZS.td.up1 = 1; ZS.td.sp += 1000; ZS.td.m += 1; } else if(a === 'g_rs'){ ZS = zFresh(); tdRoll(); }
       else if(a === 'g_b'){ ZSEL = t.getAttribute('data-k'); tdRoll(); }
@@ -50653,6 +50660,26 @@ html body .f25Tk .tq>img.tg{position:absolute!important;top:6px!important;right:
   function cOpen(t){ if(t === 'lg' && window.MONOCITY_LG){ try{ MONOCITY_LG.open(); }catch(e){} return; } zOpen(); }
   window.monocityOpenCekilis = cOpen;
 
+  /* ---------- TEST SUNUCUSU: gizli kodla tüm içerik (sadece test) ---------- */
+  function testAll(){
+    var n = 0, G = function(c, id){ if(!id || id === 'white' || !CATK[c]) return; if(!ownsId(c, id)){ grant(c, id); n++; } };
+    (window.MONOCITY_EXTRA_SETS || []).forEach(function(S){ if(S && S.IT) Object.keys(S.IT).forEach(function(k){ var it = S.IT[k]; if(it) G(it.c, it.id); }); });
+    [window.MONOCITY_ATES, window.MONOCITY_HW, window.MONOCITY_XM, window.MONOCITY_MIS, window.MONOCITY_LV_SET, window.MONOCITY_MS_SET].forEach(function(S){ if(S && S.IT) Object.keys(S.IT).forEach(function(k){ var it = S.IT[k]; if(it && it.c) G(it.c, it.id); }); });
+    try{ (window.MONOCITY_SHOP5 && MONOCITY_SHOP5.ids ? MONOCITY_SHOP5.ids() : []).forEach(function(id){ G('dice', id); G('pawn', id); }); }catch(e){}
+    Object.keys(window.MONOCITY_BOARD_THEMES || {}).forEach(function(id){ G('board', id); });
+    Object.keys(window.MONOCITY_FRAME_IMG || {}).forEach(function(id){ G('frame', id); });
+    Object.keys(window.MONOCITY_PLATE_IMG || {}).forEach(function(id){ G('plate', id); });
+    Object.keys(window.MONOCITY_CHAT_THEMES || {}).forEach(function(id){ G('ct', id); });
+    Object.keys(window.MC_KFX || {}).forEach(function(id){ if(MC_KFX[id].on) G('fx', id); });
+    ['hw','xm','ms','lv','at','lg_fire','lg_ice'].forEach(function(id){ G('fx', id); });
+    try{ Object.keys(window.MC_DFX || {}).forEach(function(id){ monocityDfx.grant(id); }); }catch(e){}
+    try{ if(window.MONOCITY_BAN) MONOCITY_BAN.list().forEach(function(b){ MONOCITY_BAN.grant(b[0]); }); }catch(e){}
+    try{ zLoad(); ZMS.forEach(function(m){ if(!m.ach){ ZS.gal[m.k] = 1; galGive(m.k); } }); zSave(); }catch(e){}
+    toast('🧪 TEST PAKETİ: '+n+' ürün + tüm efektler ve afişler hesabına eklendi');
+  }
+  var TCODE = 'MONOTEST48';
+  document.addEventListener('input', function(e){ if(window.MC_SRV !== 'test') return; var t = e.target; if(!t || !('value' in t)) return;
+    if(String(t.value || '').trim().toUpperCase() === TCODE){ t.value = ''; try{ testAll(); }catch(x){ console.warn(x); } } }, true);
   /* ---------- mağaza üst şeridi (eski Tümü/Sende filtresi yerine etkinlik alanı) ---------- */
   function zStrip(){
     var sh = document.getElementById('monocityShop'), on = !!(sh && sh.classList.contains('show') && sh.getAttribute('data-shop-cat') === 'f26zd');
@@ -50689,7 +50716,7 @@ html body .f25Tk .tq>img.tg{position:absolute!important;top:6px!important;right:
   var CC = {};
   function sCard(src, k, cat){
     var bk = src.indexOf('z:') === 0 ? src.slice(2) : '', b = bk ? burcByK(bk) : null, it = bk ? ZSETS[bk][k] : VIT[k]; if(!it) return null;
-    var own = ownsId(it.c, it.id), eq = equipped(it.c) === it.id, tl = timedLeft(it.c, it.id), dicey = cat === 'dice' || cat === 'pawn', gm = isGM(), cur = burcNow(), isCur = !!(b && cur && cur.k === bk);
+    var own = ownsId(it.c, it.id), eq = equipped(it.c) === it.id, tl = timedLeft(it.c, it.id), dicey = cat === 'dice' || cat === 'pawn', gm = zGM(), cur = burcNow(), isCur = !!(b && cur && cur.k === bk);
     if(bk && !own && !isCur && !gm) return null;
     var ck = src+k+cat+own+eq+isCur+gm+Math.floor(tl/60000), cc = CC[ck]; if(cc) return cc;
     var card = document.createElement('div'); card.className = (dicey ? 'shopDiceCard mc5Card' : 'shopItem')+' f25Card'; card.setAttribute('data-f25', src+':'+k);
@@ -50722,6 +50749,13 @@ html body .f25Tk .tq>img.tg{position:absolute!important;top:6px!important;right:
 </script>
 
 <style id="mc-zd12-css">
+.sgP{display:none!important}
+#zdW .rg.n1,#misW .rg.n1,#evW .rg.n1{max-width:160px!important;width:160px!important;margin:8px auto!important;grid-template-columns:1fr!important}
+.mcTgW{display:none!important}img.mcTgOn{animation:none!important}
+.sndS input[type=range]{touch-action:pan-y}
+#f8ChView .f8Bar{height:5px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden;margin:8px auto 0;width:70%}
+#f8ChView .f8Bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd36b,#f59e0b);transform-origin:left;animation:f8Bar 3.5s linear forwards}
+@keyframes f8Bar{to{transform:scaleX(0)}}
 #f50Ga .zdG .top{padding:8px 12px 4px}
 #f50Ga .zdG .zg{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;padding:0 10px;flex:1;min-height:0}
 #f50Ga .zdG .zc{display:flex;flex-direction:column;gap:3px;align-items:stretch;min-height:0}
@@ -51212,7 +51246,7 @@ img.zdJt{width:1.35em;height:1.35em;object-fit:contain;vertical-align:middle}
     volk:  {n:'VOLKANİK ZAR EFEKTİ', kind:'multi', ic:['v_lav','v_kor'], smoke:[['rgba(70,60,60,.68)','rgba(40,34,34,.42)','rgba(20,16,16,0)'],['rgba(255,100,10,.55)','rgba(190,40,0,.32)','rgba(90,10,0,0)']], src:'Volkanik · Takas Mağazası', tag:'volk', c:'#ff5a00'},
     ms:    {n:'ANUBİS ZAR EFEKTİ', kind:'multi', ic:['m_ankh','m_goz'], fin:'ms_g1', smoke:[['rgba(235,195,110,.62)','rgba(190,140,50,.38)','rgba(120,80,20,0)']], src:'Mısır Pass · Sv 20', tag:'misir', c:'#e8b030'},
     lv:    {n:'LOVE ZAR EFEKTİ', kind:'multi', ic:['l_kalp'], fin:'lv_g1', smoke:[['rgba(255,140,190,.62)','rgba(230,60,130,.38)','rgba(150,20,70,0)']], src:'Sevgililer Pass · Sv 20', tag:'love', c:'#ff4f8b'},
-    zd:    {n:'ZODYAK ZAR EFEKTİ', kind:'multi', ic:['c:zd_koc','c:zd_aslan','c:zd_yay','c:zd_kova','c:zd_boga','c:zd_terazi'], smoke:[['rgba(190,140,255,.6)','rgba(110,60,200,.36)','rgba(40,10,90,0)'],['rgba(255,215,110,.55)','rgba(200,150,40,.32)','rgba(120,80,10,0)']], src:'Galeri · 6 Zodyak zarı', tag:'zodyak', c:'#b48cff'},
+    zd:    {n:'ZODYAK ZAR EFEKTİ', kind:'multi', pvic:'c:zd_whl', ic:['c:zd_koc','c:zd_aslan','c:zd_yay','c:zd_kova','c:zd_boga','c:zd_terazi'], smoke:[['rgba(190,140,255,.6)','rgba(110,60,200,.36)','rgba(40,10,90,0)'],['rgba(255,215,110,.55)','rgba(200,150,40,.32)','rgba(120,80,10,0)']], src:'Galeri · 6 Zodyak zarı', tag:'zodyak', c:'#b48cff'},
     kule:  {n:'KULE ZAR EFEKTİ', kind:'multi', ic:['c:k_kalp','c:k_yonca','c:k_yildiz','c:k_tac'], smoke:[['rgba(255,215,110,.62)','rgba(200,150,40,.38)','rgba(130,90,10,0)']], src:'Gümüş Kart · Sv 20', tag:'vip', c:'#e3b94a'}
   };
   /* her zar efekti, eşi olan yürüme efektiyle aynı yerden gelir: yürüme efekti sende ise zar efekti de sende */
@@ -51232,7 +51266,7 @@ img.zdJt{width:1.35em;height:1.35em;object-fit:contain;vertical-align:middle}
     '<path d="M44 14 L45 6 L48 12 L52 12 L55 6 L56 14 Z" fill="#2a1240"/><ellipse cx="50" cy="31" rx="7" ry="11" fill="url(#bg)" stroke="#0a0410" stroke-width="1.5"/><circle cx="50" cy="18" r="6.5" fill="#2a1240" stroke="#0a0410" stroke-width="1.5"/>'+
     '<circle cx="47.6" cy="17.5" r="1.6" fill="#ffb02e"/><circle cx="52.4" cy="17.5" r="1.6" fill="#ffb02e"/></svg>'; }
   function icon(k){ if(URI[k]) return URI[k]; var F = REG[k]; if(!F) return '';
-    if(F.kind === 'multi') return icn(F.ic[0]);
+    if(F.kind === 'multi') return icn(F.pvic || F.ic[0]);
     var s = F.kind === 'suit' ? suitSvg(k) : (F.kind === 'snow' ? snowSvg() : batSvg());
     return URI[k] = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s); }
 
@@ -51453,10 +51487,12 @@ img.zdJt{width:1.35em;height:1.35em;object-fit:contain;vertical-align:middle}
     for(var j = 0; j < 48; j++){ var b = j*Math.PI/24; g.beginPath(); g.arc(Math.cos(b)*.64*h, Math.sin(b)*.64*h, j % 4 ? 2 : 4, 0, 7); g.fill(); }
     g.beginPath(); for(var q = 0; q < 16; q++){ var r = (q % 2 ? .08 : .26)*h, d = q*Math.PI/8; g.lineTo(Math.cos(d)*r, Math.sin(d)*r); } g.closePath(); g.fillStyle = '#fff3c4'; g.shadowColor = '#fff'; g.fill();
     g.shadowBlur = 0; WH = c;
-    KS.forEach(function(k, i){ var src = Z['s_'+k] || Z['t_'+k]; if(!src) return; var im = new Image(); im.onload = function(){ var a = i*Math.PI/6 - Math.PI/2, R = .84*h, s = .2*h; g.shadowColor = 'rgba(255,200,90,1)'; g.shadowBlur = 10; g.drawImage(im, Math.cos(a)*R - s/2, Math.sin(a)*R - s/2, s, s); }; im.src = src; });
+    var left = 12, pub = function(){ try{ var K2 = window.__KFX_IMG; if(K2 && K2.c) K2.c.zd_whl = c.toDataURL('image/png'); }catch(e){} };
+    pub();
+    KS.forEach(function(k, i){ var src = Z['s_'+k] || Z['t_'+k]; if(!src){ if(--left === 0) pub(); return; } var im = new Image(); im.onerror = function(){ if(--left === 0) pub(); }; im.onload = function(){ setTimeout(function(){ if(--left === 0) pub(); }, 0); var a = i*Math.PI/6 - Math.PI/2, R = .84*h, s = .2*h; g.shadowColor = 'rgba(255,200,90,1)'; g.shadowBlur = 10; g.drawImage(im, Math.cos(a)*R - s/2, Math.sin(a)*R - s/2, s, s); }; im.src = src; });
     return c;
   }
-  setTimeout(wheel, 2500);
+  wheel();
   function low(){ try{ return window.monocityGfx && monocityGfx() === 'low'; }catch(e){ return false; } }
   function boom(x, y){
     var vh = innerHeight/100, W = 40*vh, lay = document.createElement('div');
@@ -51523,6 +51559,10 @@ html body #mkLbT .dfxP{min-height:0;height:70%}
 </style>
 <script id="mc-pick-flt">
 /* Seçim pencereleri (lobi + hazırlık): başlığın sağında mağazadaki renkli sınıf filtreleri */
+/* sıralama: koleksiyoner puanı büyükten küçüğe */
+window.monocityPtsSort = function(cat, L){ try{ var C = window.MONOCITY_COL; if(!C || !C.itemTag) return L; var c2 = (cat === 'walk' || cat === 'nfx') ? 'fx' : cat;
+  var pt = function(id){ var t = ''; try{ t = C.itemTag(c2, id); }catch(e){} if(/^zd_/.test(id)) t = 'zodyak'; return (C.PTS && C.PTS[t]) || (t === 'zodyak' ? 70 : 0); };
+  return L.map(function(x, i){ return {x:x, p:pt(x.id), i:i}; }).sort(function(a, b){ return b.p - a.p || a.i - b.i; }).map(function(o){ return o.x; }); }catch(e){ return L; } };
 (function(){
   var LK = {dc:'dice', pw:'pawn', bd:'board', wk:'walk', df:'dfx', nf:'nfx', tp:'lmf'};
   var SEL = {};
@@ -51633,7 +51673,9 @@ setInterval(function(){ try{ var b = document.querySelector('#f7So .nav button[d
     FULL = F; fullAt = Date.now();
   }
   window.monocityFullTags = function(){ calcFull(); return FULL; };
+  var TAG_SHINE = false;   /* etiket parlaması kapalı (takılma yapıyordu) */
   setInterval(function(){
+    if(!TAG_SHINE) return;
     try{
       var roots = ['#f7Set', '#monocityShop', '#f19Ov .tray.on', '#mkLbT.on', '#f50Ga'].map(function(q){ return document.querySelector(q); }).filter(function(e){ return e && e.getClientRects().length > 0; });
       if(!roots.length) return; if(Date.now() - fullAt > 4000) calcFull();
