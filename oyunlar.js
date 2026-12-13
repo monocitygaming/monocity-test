@@ -36,6 +36,7 @@
 
   /* ---------- oyun kaydı ---------- */
   EG.reg = function(m){ EG.mods[m.key] = m; EG.order.push(m.key); };
+  function egOn(k){ return !window.monocityFeat || monocityFeat('eg_' + k); }   /* yayında kapalı oyunlar: index.html mc-srv-js */
 
   /* ---------- masa (tam ekran) ---------- */
   var el = null, G = null;
@@ -470,11 +471,12 @@
   function paintHub(){ var on = friendsOn();
     var h = '<div class="hTop"><button type="button" class="hBk" data-h="x">‹ GERİ</button><span class="hIc">🎲</span><span class="hTt">EĞLENCE</span><span class="hCp" title="Toplam kupan (sadece sen görürsün)">🏆 ' + EG.cupTotal() + ' kupa</span><span class="hOn" style="margin-left:10px"><i></i>' + on + ' arkadaş çevrimiçi</span></div>' +
       '<div class="hTabs">' + [['all', 'TÜMÜ'], ['masa', '🎲 MASA OYUNLARI'], ['kart', '🃏 KART OYUNLARI']].map(function(x){ return '<button type="button" data-h="tab" data-v="' + x[0] + '" class="' + (HUB.tab === x[0] ? 'a' : '') + '">' + x[1] + '</button>'; }).join('') + '</div><div class="hGr">';
-    CARDS.forEach(function(c){ if(HUB.tab !== 'all' && c.cat !== HUB.tab) return; var ok = c.ok || EG.mods[c.k];
+    CARDS.forEach(function(c){ if(HUB.tab !== 'all' && c.cat !== HUB.tab) return; var ok = (c.ok || EG.mods[c.k]) && egOn(c.k);
       h += '<div class="hC' + (ok ? '' : ' lk') + '" data-h="g" data-k="' + c.k + '" style="--g:' + c.c + '"><div class="pp">👤 ' + c.p + '</div>' + (ok ? '<div class="ok">OYNA</div>' : '') + '<div class="art">' + art(c.k) + '</div><div class="nm">' + c.n + '</div></div>'; });
     HUB.el.innerHTML = h + '</div>'; }
   function c2n(k){ var c = CARDS.filter(function(x){ return x.k === k; })[0]; return c ? c.n : k; }
   function openGame(k, o){
+    if(!egOn(k)){ toast('🎉 Yakında geliyor!'); return; }
     if(k === 'tavla'){ clearEg(function(){ if(window.monocityTavlaLobby) monocityTavlaLobby(); else if(window.monocityOpenTavla) monocityOpenTavla(); }); return; }
     if(k === 'ludo'){ clearEg(function(){ if(window.__mcOpenFun){ __mcOpenFun(); setTimeout(function(){ var c = document.querySelector('#f31Fun .gr .c.lu'); if(c) c.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true})); }, 30); } else if(window.monocityOpenLudo) monocityOpenLudo(); }); return; }
     if(!EG.mods[k]){ toast('🎉 Yakında geliyor!'); return; }
@@ -545,7 +547,7 @@
     if(opt.__h !== oh){ opt.__h = oh; opt.innerHTML = oh; } }
   function picker(){ var l = document.getElementById('mcLobby2'); if(!l) return; var p = l.querySelector(':scope > .egPick'); if(p){ p.remove(); return; }
     p = document.createElement('div'); p.className = 'egPick'; var cur = LB.eg && LB.eg.g;
-    p.innerHTML = '<div class="hd">🎲 Oyunu değiştir</div><div class="gr">' + CARDS.map(function(c){ var ok = c.ok || EG.mods[c.k]; return '<button type="button" data-egto="' + c.k + '" class="' + (c.k === cur ? 'on' : '') + '"' + (ok ? '' : ' disabled') + '>' + c.n + '</button>'; }).join('') + '</div>';
+    p.innerHTML = '<div class="hd">🎲 Oyunu değiştir</div><div class="gr">' + CARDS.map(function(c){ var ok = (c.ok || EG.mods[c.k]) && egOn(c.k); return '<button type="button" data-egto="' + c.k + '" class="' + (c.k === cur ? 'on' : '') + '"' + (ok ? '' : ' disabled') + '>' + c.n + '</button>'; }).join('') + '</div>';
     var o = l.querySelector(':scope > .egOpt'); if(o){ p.style.left = o.style.left; p.style.top = (parseFloat(o.style.top) + parseFloat(o.style.height) + 6) + 'px'; } l.appendChild(p); }
   document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('#mcLobby2 [data-egchg], #mcLobby2 [data-egto]'); if(!t) return; e.stopPropagation(); e.preventDefault();
     if(t.hasAttribute('data-egchg')){ picker(); return; }
